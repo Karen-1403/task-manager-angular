@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 
 export interface Task {
   id: number;
@@ -29,6 +29,10 @@ export class TaskService {
     },
   ]);
   tasks = this.tasksSignal.asReadonly();
+  completedTasks = computed(() => this.tasksSignal().filter((task) => task.completed)); //implicit return
+  activeTasks = computed(() => {
+    return this.tasksSignal().filter((task) => !task.completed);
+  }); //explicit return
 
   getTaskById(id: number) {
     return this.tasksSignal().find((task) => task.id === id);
