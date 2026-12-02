@@ -12,29 +12,37 @@ export interface Task {
   providedIn: 'root',
 })
 export class TaskService {
-  private tasksSignal = signal([
+  private tasksSignal = signal<Task[]>([
     {
       id: 1,
       title: 'Learn Angular Basics',
       description: 'Understand components, services, and routing.',
       completed: true,
-      createdAt: new Date('2026-11-26').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }),
+      createdAt: new Date('2026-11-26'),
     },
     {
       id: 2,
       title: 'Build a Task Manager App',
       description: 'Create a simple task manager application using Angular.',
       completed: false,
-      createdAt: new Date('2026-11-28').toLocaleDateString('en-Us', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }),
+      createdAt: new Date('2026-11-28'),
     },
   ]);
   tasks = this.tasksSignal.asReadonly();
+
+  getTaskById(id: number) {
+    return this.tasksSignal().find((task) => task.id === id);
+  }
+  addTask(title: string, description: string) {
+    this.tasksSignal.update((tasks) => [
+      ...tasks,
+      {
+        id: tasks.length > 0 ? Math.max(...tasks.map((t) => t.id)) + 1 : 1,
+        title,
+        description,
+        completed: false,
+        createdAt: new Date(),
+      },
+    ]);
+  }
 }
