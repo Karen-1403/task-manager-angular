@@ -37,6 +37,10 @@ export class TaskService {
   getTaskById(id: number) {
     return this.tasksSignal().find((task) => task.id === id);
   }
+
+  deleteTask(id: number) {
+    this.tasksSignal.update((tasks) => tasks.filter((task) => task.id !== id));
+  }
   addTask(title: string, description: string) {
     this.tasksSignal.update((tasks) => [
       ...tasks,
